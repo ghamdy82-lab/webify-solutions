@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webify Solutions | تغريد حمدي — تطوير مواقع وتطبيقات ويب و UI/UX</title>
+  <meta name="description" content="Webify Solutions بقيادة تغريد حمدي — تصميم وتطوير مواقع الويب، تطبيقات PWA، لوحات التحكم السحابية، تصميم UI/UX على Figma، وإعلانات تجارية بالذكاء الاصطناعي." />
+  <meta name="theme-color" content="#0B132B" />
+
+  <!-- Favicon (SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310B981'/%3E%3Cstop offset='100%25' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='34'%3EW%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://webify-eg.web.app/" />
+  <meta property="og:title" content="Webify Solutions | تطوير مواقع وتطبيقات ويب وتصميم UI/UX" />
+  <meta property="og:description" content="نحوّل فكرتك إلى موقع أو تطبيق ويب PWA سريع، لوحات تحكم سحابية، وتصميمات UI/UX احترافية تبيع لشغلك." />
+  <meta property="og:image" content="https://webify-eg.web.app/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Webify Solutions | Web, PWA & UI/UX Studio" />
+  <meta name="twitter:description" content="Websites, Progressive Web Apps, Firebase Cloud Dashboards, Figma UI/UX & AI Video Ads." />
+  <meta name="twitter:image" content="https://webify-eg.web.app/og-cover.png" />
+
+  <!-- Cairo & Inter Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            inter: ['Inter', 'Cairo', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              dark: '#0B132B',
+              navy: '#1C2541',
+              emerald: '#10B981',
+              teal: '#0D9488',
+              gold: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    body { font-family: 'Cairo', sans-serif; }
+    html[lang="en"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+    .hero-bg {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.18), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(13, 148, 136, 0.2), transparent 45%),
+                  linear-gradient(135deg, #0B132B 0%, #152238 60%, #0F172A 100%);
+    }
+    .filter-btn.active {
+      background-color: #10B981;
+      color: #ffffff;
+      border-color: #10B981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+    .project-card { transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.14); }
+    .mockup-stage { transition: transform 0.35s ease; }
+    .project-card:hover .mockup-stage { transform: translateY(-4px) scale(1.03); }
+    .phone-frame {
+      width: 132px;
+      background: #0f172a;
+      border-radius: 18px;
+      padding: 5px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+    .phone-screen {
+      border-radius: 13px;
+      overflow: hidden;
+      height: 144px;
+      position: relative;
+    }
+    .browser-frame {
+      width: 230px;
+      max-width: 100%;
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+    .reel-frame {
+      background: #0f172a;
+      border-radius: 26px;
+      padding: 8px;
+      border: 2px solid #334155;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 md:flex-initial">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center font-black text-base sm:text-lg shadow-md shrink-0">
+          W
+        </div>
+        <div class="leading-tight min-w-0">
+          <span class="block font-extrabold text-slate-900 text-sm sm:text-base tracking-tight truncate">Webify Solutions</span>
+          <span class="block text-[10px] sm:text-[11px] text-emerald-700 font-semibold truncate" data-i18n="brand_owner">تغريد حمدي — Web &amp; UI/UX</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+        <a href="#services" class="hover:text-emerald-600 transition" data-i18n="nav_services">خدماتنا</a>
+        <a href="#projects" class="hover:text-emerald-600 transition" data-i18n="nav_projects">أعمالنا</a>
+        <a href="#process" class="hover:text-emerald-600 transition" data-i18n="nav_process">طريقة العمل</a>
+        <a href="#ai-ads" class="hover:text-emerald-600 transition" data-i18n="nav_ads">إعلانات AI</a>
+        <a href="#certificates" class="hover:text-emerald-600 transition" data-i18n="nav_certs">الشهادات</a>
+        <a href="#contact" class="hover:text-emerald-600 transition" data-i18n="nav_contact">تواصل معنا</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Language Switcher Button -->
+        <button id="langToggle"
+                type="button"
+                class="inline-flex items-center gap-1 px-2.5 sm:px-3 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 text-slate-700 text-xs sm:text-sm font-extrabold transition cursor-pointer shrink-0"
+                aria-label="Switch Language"
+                title="Switch Language">
+          <i class="fa-solid fa-globe text-emerald-600"></i>
+          <span id="langToggleLabel">EN</span>
+        </button>
+
+        <a href="https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF."
+           data-i18n-href="wa_order_link"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="اطلب مشروعك عبر واتساب"
+           class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold w-9 sm:w-auto sm:px-4 h-9 rounded-xl shadow-sm transition whitespace-nowrap shrink-0">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span class="hidden sm:inline" data-i18n="nav_cta">اطلب مشروعك</span>
+        </a>
+        <button id="menuBtn" type="button" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 text-slate-700 flex items-center justify-center shrink-0" aria-label="القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-bold text-slate-700">
+      <a href="#services" class="block py-2 hover:text-emerald-600" onclick="toggleMobileMenu()" data-i18n="nav_services">خدماتنا</a>
+      <a href="#projects" class="block py-2 hover:text-emerald-600" onclick="toggleMobileMenu()" data-i18n="nav_projects">أعمالنا</a>
+      <a href="#process" class="block py-2 hover:text-emerald-600" onclick="toggleMobileMenu()" data-i18n="nav_process">طريقة العمل</a>
+      <a href="#ai-ads" class="block py-2 hover:text-emerald-600" onclick="toggleMobileMenu()" data-i18n="nav_ads">إعلانات AI</a>
+      <a href="#certificates" class="block py-2 hover:text-emerald-600" onclick="toggleMobileMenu()" data-i18n="nav_certs">الشهادات</a>
+      <a href="#contact" class="block py-2 hover:text-emerald-600" onclick="toggleMobileMenu()" data-i18n="nav_contact">تواصل معنا</a>
+      <a href="https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF." data-i18n-href="wa_order_link" target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center justify-center gap-2 bg-emerald-600 text-white py-2.5 rounded-xl font-bold">
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span data-i18n="nav_cta">اطلب مشروعك</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-bg text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-2xl sm:rounded-full mb-5 max-w-full leading-snug">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span data-i18n="hero_badge">متاحة الآن لاستقبال المشاريع الجديدة — Webify Solutions</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black leading-[1.45] sm:leading-[1.4] mb-6" data-i18n-html="hero_title">
+          نحوّل فكرتك إلى <span class="text-emerald-400">موقع أو تطبيق ويب</span> سريع، احترافي، ويبيع لشغلك.
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8" data-i18n-html="hero_desc">
+          أهلاً بك! أنا <strong class="text-white">تغريد حمدي</strong>، مطوّرة تطبيقات ويب ومصممة UI/UX ومؤسسة <strong class="text-emerald-300">Webify Solutions</strong>. أجمع بين خلفية إدارة الأعمال والخبرة التقنية لبناء مواقع تعريفية، تطبيقات PWA، أنظمة إدارة سحابية، وتصميمات موبايل جاهزة للبرمجة.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5">
+          <a href="#projects" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 transition">
+            <i class="fa-solid fa-layer-group"></i>
+            <span data-i18n="hero_btn_portfolio">تصفح سابقة الأعمال</span>
+          </a>
+          <a href="https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9."
+             data-i18n-href="wa_hero_link"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl backdrop-blur-sm transition">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+            <span data-i18n="hero_btn_chat">تحدث معنا مباشرة</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-8 border-t border-white/10">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400">+8</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_1">مشاريع ويب وتصميم UI/UX</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400">+10</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_2">شهادات معتمدة ودبلومات</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400">DEPI</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_3">مبادرة رواد مصر الرقمية</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400">100%</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_4">تصميم متجاوب (Mobile-First)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-emerald-600 font-extrabold text-sm" data-i18n="srv_kicker">ماذا نقدم في Webify Solutions؟</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2" data-i18n="srv_heading">حلول رقمية متكاملة لنجاح مشروعك</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="srv_1_title">مواقع وتطبيقات ويب (PWA)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv_1_desc">
+          مواقع تعريفية للشركات، متاجر ومنيوهات طلبات إلكترونية، وتطبيقات ويب تُثبّت على الموبايل وتعمل بسرعة فائقة.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="srv_2_title">أنظمة إدارة ولوحات تحكم</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv_2_desc">
+          لوحات تحكم محاسبية وإدارية مربوطة بقواعد بيانات سحابية (Firebase) مع صلاحيات، تقارير، وتصدير إكسيل.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-pen-nib"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="srv_3_title">تصميم واجهات UI/UX</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv_3_desc">
+          تصميم شاشات وتجربة مستخدم كاملة على Figma لتطبيقات الموبايل والمواقع بنظام تصميم واضح جاهز للمبرمجين.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="srv_4_title">بروفايل شركات (Company Profile)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv_4_desc">
+          إعداد وتصميم ملفات تعريفية احترافية (PDF ومواقع تعريفية) لشركات المقاولات والخدمات لعرضها على العملاء.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-clapperboard"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="srv_5_title">إعلانات تجارية بالذكاء الاصطناعي</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv_5_desc">
+          إنتاج فيديوهات إعلانية جذابة (3D أو واقعية) لعرض منتجاتك وخدماتك على السوشيال ميديا بأسلوب مبتكر.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="srv_6_title">أتمتة العمليات وتكامل البوتات</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv_6_desc">
+          ربط مواقعك بتنبيهات تليجرام فورية للطلبات، وأتمتة المهام الروتينية لتوفير الوقت ورفع كفاءة الشغل.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (With Custom Live UI Device Mockups) -->
+  <section id="projects" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-emerald-600 font-extrabold text-sm" data-i18n="proj_kicker">مشاريع حقيقية تعمل أونلاين وتصميمات Figma كاملة</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1" data-i18n="proj_heading">سابقة الأعمال (Portfolio)</h2>
+        </div>
+
+        <!-- Filter Buttons (Multi-Category Enabled) -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-600 transition cursor-pointer" data-filter="all" data-i18n="filter_all">الكل (8)</button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-600 transition cursor-pointer" data-filter="pwa" data-i18n="filter_pwa">مواقع وتطبيقات PWA (3)</button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-600 transition cursor-pointer" data-filter="system" data-i18n="filter_system">أنظمة إدارة (3)</button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-600 transition cursor-pointer" data-filter="uiux" data-i18n="filter_uiux">تصميم UI/UX (4)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="projectsGrid">
+
+        <!-- 1: Visora Travel (Desktop Dashboard UI Mockup) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="system">
+          <div class="h-56 bg-gradient-to-br from-purple-950 via-purple-800 to-amber-500 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full" data-i18n="p1_badge">نظام إدارة ERP</span>
+              <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">LIVE DEMO</span>
+            </div>
+
+            <!-- Interactive-looking Mini ERP Dashboard Mockup -->
+            <div class="mockup-stage mx-auto my-1" dir="ltr">
+              <div class="browser-frame">
+                <div class="flex items-center gap-1 px-1 pb-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span class="ml-auto text-[8px] text-slate-400 font-bold">visora-travel.web.app</span>
+                </div>
+                <div class="bg-slate-900 rounded-lg p-2.5 text-white border border-slate-700/80">
+                  <div class="grid grid-cols-3 gap-1.5 mb-2">
+                    <div class="bg-purple-500/25 border border-purple-400/30 rounded-md p-1.5">
+                      <div class="text-[7px] text-purple-200">Revenue</div>
+                      <div class="text-[10px] font-black text-white">142K</div>
+                    </div>
+                    <div class="bg-amber-500/25 border border-amber-400/30 rounded-md p-1.5">
+                      <div class="text-[7px] text-amber-200">Sales</div>
+                      <div class="text-[10px] font-black text-amber-300">28</div>
+                    </div>
+                    <div class="bg-emerald-500/25 border border-emerald-400/30 rounded-md p-1.5">
+                      <div class="text-[7px] text-emerald-200">Profit</div>
+                      <div class="text-[10px] font-black text-emerald-300">+18%</div>
+                    </div>
+                  </div>
+                  <!-- Mini Bar Chart -->
+                  <div class="bg-slate-800/90 rounded-md p-2 flex items-end justify-between gap-1.5 h-12">
+                    <div class="w-full bg-purple-500/60 rounded-t h-4"></div>
+                    <div class="w-full bg-purple-400/80 rounded-t h-6"></div>
+                    <div class="w-full bg-amber-400/80 rounded-t h-5"></div>
+                    <div class="w-full bg-emerald-400 rounded-t h-8"></div>
+                    <div class="w-full bg-amber-300 rounded-t h-7"></div>
+                    <div class="w-full bg-emerald-400 rounded-t h-9"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900">Visora Travel System</h3>
+              <p class="text-xs font-bold text-purple-700 mt-0.5 mb-3" data-i18n="p1_sub">إدارة حسابات وعمولات شركة سياحة</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n-html="p1_desc">
+                نظام متكامل لإدارة ملفات العملاء، تحصيل الدفعات، حساب عمولات السيلز، رسوم بيانية، تصدير Excel، وصلاحيات أدمن مع زر <strong>دخول سريع (Demo)</strong>.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg">Firebase Auth &amp; DB</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Chart.js</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Excel Export</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://visora-travel.web.app" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span data-i18n="p1_btn">تجربة النظام لايف</span>
+              </a>
+              <a href="https://github.com/ghamdy82-lab/Visora-Travel-App" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-bold transition" title="GitHub">
+                <i class="fa-brands fa-github text-base"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2: Azwetna (Mobile PWA Mockup matching v5.3 Light UI) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="pwa system">
+          <div class="h-56 bg-gradient-to-br from-[#0f4c5c] via-teal-700 to-emerald-500 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full" data-i18n="p2_badge">تطبيق مجتمعي PWA</span>
+              <span class="bg-white text-[#0f4c5c] text-[10px] font-black px-2 py-0.5 rounded-full">AR / EN</span>
+            </div>
+
+            <!-- Azwetna v5.3 Phone Mockup -->
+            <div class="mockup-stage mx-auto -mb-3" dir="rtl">
+              <div class="phone-frame">
+                <div class="phone-screen bg-[#F7F9FA] p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between bg-white rounded-lg px-1.5 py-1 border border-slate-200">
+                    <span class="text-[8px] font-black text-[#0f4c5c]">عَزْوَتْنَا</span>
+                    <span class="text-[7px] bg-slate-100 text-[#0f4c5c] font-bold px-1.5 py-0.5 rounded">EN 🌐</span>
+                  </div>
+                  <div class="bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[7px] text-slate-400">🔍 ابحث عن سباك، كهربائي...</div>
+                  <div class="flex gap-1">
+                    <span class="bg-[#0f4c5c] text-white text-[6.5px] font-bold px-1.5 py-0.5 rounded-full">الكل 63</span>
+                    <span class="bg-rose-50 text-rose-600 text-[6.5px] font-bold px-1.5 py-0.5 rounded-full">🚨 طوارئ</span>
+                  </div>
+                  <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-sm mt-0.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-[7.5px] font-extrabold text-slate-800">مركز صيانة</span>
+                      <span class="text-[6.5px] bg-amber-50 text-amber-700 font-bold px-1 rounded">★ 5.0</span>
+                    </div>
+                    <div class="text-[6.5px] text-emerald-700 font-bold mb-1.5">📍 في منطقتك</div>
+                    <div class="grid grid-cols-3 gap-1">
+                      <span class="bg-[#EDF6F6] text-[#0f4c5c] text-[6px] font-bold text-center py-0.5 rounded">اتصال</span>
+                      <span class="bg-[#25D366] text-white text-[6px] font-bold text-center py-0.5 rounded">واتساب</span>
+                      <span class="bg-slate-100 text-slate-700 text-[6px] font-bold text-center py-0.5 rounded">تفاصيل</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900" data-i18n="p2_title">عَزْوَتْنَا (Azwetna)</h3>
+              <p class="text-xs font-bold text-teal-700 mt-0.5 mb-3" data-i18n="p2_sub">دليل خدمات القاهرة الجديدة والقطامية</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p2_desc">
+                منصة مجتمعية ثنائية اللغة (عربي/إنجليزي) بفرز جغرافي ذكي للأقرب لبيتك، دعم المحفظة وإنستاباي، طوارئ 24 ساعة، تقييمات موثّقة، ولوحة إدارة وإحصائيات سحابية.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Firestore &amp; Analytics</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Bilingual PWA</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Admin Panel</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://azwetna.web.app" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span data-i18n="btn_preview_app">معاينة التطبيق</span>
+              </a>
+              <a href="https://github.com/ghamdy82-lab/ezwetna-pwa" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-bold transition" title="GitHub">
+                <i class="fa-brands fa-github text-base"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3: Lokma & Basbousa (E-Commerce Store Mockup) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="pwa system">
+          <div class="h-56 bg-gradient-to-br from-amber-700 via-orange-600 to-rose-500 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full" data-i18n="p3_badge">متجر ومنيو طلبات PWA</span>
+              <span class="bg-amber-200 text-amber-950 text-[10px] font-black px-2 py-0.5 rounded-full">CART + ADMIN</span>
+            </div>
+
+            <!-- E-Commerce Phone Mockup -->
+            <div class="mockup-stage mx-auto -mb-3" dir="rtl">
+              <div class="phone-frame">
+                <div class="phone-screen bg-orange-50 p-2 flex flex-col gap-1.5">
+                  <div class="bg-gradient-to-r from-orange-600 to-amber-500 rounded-lg p-1.5 text-white flex items-center justify-between">
+                    <span class="text-[7.5px] font-black">🍰 لقمة وبسبوسة</span>
+                    <span class="text-[6.5px] bg-white/25 px-1 rounded">⭐ 120 نقطة</span>
+                  </div>
+                  <div class="bg-white rounded-lg p-1.5 border border-orange-100 flex items-center justify-between">
+                    <div>
+                      <div class="text-[7.5px] font-extrabold text-slate-800">بسبوسة بالقشطة</div>
+                      <div class="text-[6.5px] font-bold text-orange-600">180 ج.م</div>
+                    </div>
+                    <span class="w-4 h-4 rounded-md bg-orange-500 text-white text-[9px] font-black flex items-center justify-center">+</span>
+                  </div>
+                  <div class="bg-white rounded-lg p-1.5 border border-orange-100 flex items-center justify-between">
+                    <div>
+                      <div class="text-[7.5px] font-extrabold text-slate-800">كنافة مانجو</div>
+                      <div class="text-[6.5px] font-bold text-orange-600">220 ج.م</div>
+                    </div>
+                    <span class="w-4 h-4 rounded-md bg-orange-500 text-white text-[9px] font-black flex items-center justify-center">+</span>
+                  </div>
+                  <div class="mt-auto bg-[#25D366] text-white rounded-md py-1 text-center text-[7px] font-extrabold">
+                    🛒 تأكيد الطلب عبر واتساب
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900" data-i18n="p3_title">لقمة وبسبوسة (Lokma &amp; Basbousa)</h3>
+              <p class="text-xs font-bold text-orange-700 mt-0.5 mb-3" data-i18n="p3_sub">متجر إلكتروني + لوحة تحكم ونقاط ولاء</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p3_desc">
+                منيو تفاعلي وسلة مشتريات متكاملة مع نظام نقاط ولاء، إرسال الطلبات منسّقة للواتساب، ولوحة تحكم سحابية لإدارة المنتجات والعروض لحظياً.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-orange-100 text-orange-800 px-2.5 py-1 rounded-lg">Firebase Firestore</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">WhatsApp Cart</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Admin Panel</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://lokmawbasbosa.web.app/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span data-i18n="p3_btn">معاينة المتجر لايف</span>
+              </a>
+              <a href="https://github.com/ghamdy82-lab/Basant_Sweets_Web_App-" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-bold transition" title="GitHub">
+                <i class="fa-brands fa-github text-base"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4: El-Taybat Guide (Food Guide + AI Bot Mockup) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="pwa">
+          <div class="h-56 bg-gradient-to-br from-emerald-950 via-emerald-800 to-lime-600 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full" data-i18n="p4_badge">دليل تفاعلي &amp; مساعد ذكي</span>
+              <span class="bg-lime-300 text-emerald-950 text-[10px] font-black px-2 py-0.5 rounded-full">SMART BOT</span>
+            </div>
+
+            <!-- El-Taybat Phone Mockup -->
+            <div class="mockup-stage mx-auto -mb-3" dir="rtl">
+              <div class="phone-frame">
+                <div class="phone-screen bg-emerald-50/90 p-2 flex flex-col gap-1.5">
+                  <div class="bg-emerald-800 text-white rounded-lg px-2 py-1 text-[7.5px] font-black flex justify-between">
+                    <span>🌿 دليل الطيبات</span>
+                    <span>طيّب 🤖</span>
+                  </div>
+                  <div class="flex gap-1 justify-between">
+                    <span class="flex-1 text-center bg-emerald-100 text-emerald-800 text-[6.5px] font-extrabold py-0.5 rounded">✅ مسموح</span>
+                    <span class="flex-1 text-center bg-amber-100 text-amber-800 text-[6.5px] font-extrabold py-0.5 rounded">⚠️ بشروط</span>
+                    <span class="flex-1 text-center bg-rose-100 text-rose-700 text-[6.5px] font-extrabold py-0.5 rounded">⛔ مرفوض</span>
+                  </div>
+                  <div class="bg-white rounded-lg p-1.5 border border-emerald-200 text-[7px] text-slate-700 leading-snug">
+                    <div class="font-extrabold text-emerald-800 mb-0.5">🤖 مساعد طيّب:</div>
+                    الجبن الرومي والزبادي بشروط، والتمر والبلدي مسموحين!
+                  </div>
+                  <div class="mt-auto bg-emerald-700 text-white rounded-md py-1 text-center text-[6.5px] font-bold">
+                    📅 جدولك اليومي جاهز
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900" data-i18n="p4_title">دليل نظام الطيبات و«طيّب»</h3>
+              <p class="text-xs font-bold text-emerald-700 mt-0.5 mb-3" data-i18n="p4_sub">دليل أطعمة تفاعلي + مساعد مصري ذكي</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p4_desc">
+                دليل ويب تفاعلي سريع لتصنيف الأطعمة (مسموح / بشروط / مرفوض) مع بحث فوري، مساعد محادثة ذكي («طيّب») بالعامية المصرية، وميزة مشاركة فورية.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-lime-100 text-lime-800 px-2.5 py-1 rounded-lg">Tailwind CSS</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Smart Chatbot</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">PWA</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://eltaybat-guide.web.app" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span data-i18n="btn_preview_app">معاينة التطبيق</span>
+              </a>
+              <a href="https://github.com/ghamdy82-lab/eltaybat-guide" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-bold transition" title="GitHub">
+                <i class="fa-brands fa-github text-base"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5: AI-Lingo (Dual Light & Dark Phone Mockup) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="uiux">
+          <div class="h-56 bg-gradient-to-br from-indigo-950 via-blue-700 to-cyan-500 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full" data-i18n="p5_badge">مشروع تخرج DEPI</span>
+              <span class="bg-cyan-300 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">LIGHT &amp; DARK</span>
+            </div>
+
+            <!-- Dual Phone Mockups (Light + Dark) -->
+            <div class="mockup-stage mx-auto -mb-3 flex items-end gap-2.5" dir="ltr">
+              <div class="phone-frame" style="width:106px;">
+                <div class="phone-screen bg-white p-1.5 flex flex-col gap-1.5" style="height:132px;">
+                  <div class="text-[7px] font-black text-indigo-700 flex justify-between"><span>AI-Lingo</span><span>☀️</span></div>
+                  <div class="bg-indigo-50 text-indigo-900 rounded-lg p-1 text-[6.5px] font-semibold">Hi! Ready to practice English?</div>
+                  <div class="bg-indigo-600 text-white rounded-lg p-1 text-[6.5px] self-end">Yes! Let's start.</div>
+                  <div class="mt-auto mx-auto w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[8px]">🎤</div>
+                </div>
+              </div>
+              <div class="phone-frame" style="width:106px;">
+                <div class="phone-screen bg-slate-900 p-1.5 flex flex-col gap-1.5" style="height:132px;">
+                  <div class="text-[7px] font-black text-cyan-300 flex justify-between"><span>AI-Lingo</span><span>🌙</span></div>
+                  <div class="bg-slate-800 text-slate-100 rounded-lg p-1 text-[6.5px]">Great pronunciation! Score: 96%</div>
+                  <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden"><div class="bg-cyan-400 h-full w-4/5"></div></div>
+                  <div class="mt-auto mx-auto w-6 h-6 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center text-[8px]">✨</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900">AI-Lingo Mobile App</h3>
+              <p class="text-xs font-bold text-indigo-700 mt-0.5 mb-3" data-i18n="p5_sub">تطبيق تعلم الإنجليزية بالذكاء الاصطناعي</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p5_desc">
+                تصميم كامل لواجهات وتجربة مستخدم تطبيق محادثات تفاعلية بالذكاء الاصطناعي (Light &amp; Dark Mode) ضمن مشروع التخرج بمبادرة DEPI.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-lg">Figma UI/UX</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Flutter &amp; BLoC</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Design System</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://www.figma.com/design/G8yFBSaR3UPliVcSrJBdSc/AI-Lingo-App---UI-Design?node-id=0-1&t=Sg1WQiQbOKKoJe0S-1" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-brands fa-figma"></i>
+                <span data-i18n="btn_figma_short">معاينة Figma</span>
+              </a>
+              <a href="https://github.com/AhmedMedhatHamed/ai_lingo" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-bold transition" title="GitHub">
+                <i class="fa-brands fa-github text-base"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6: WASH UP (Dark Booking App Mockup) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="uiux">
+          <div class="h-56 bg-gradient-to-br from-slate-950 via-slate-800 to-sky-700 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Mobile UI/UX Case Study</span>
+              <span class="bg-sky-300 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">FIGMA</span>
+            </div>
+
+            <!-- WASH UP Phone Mockup -->
+            <div class="mockup-stage mx-auto -mb-3" dir="ltr">
+              <div class="phone-frame">
+                <div class="phone-screen bg-slate-900 p-2 flex flex-col gap-1.5 text-white">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[8px] font-black text-sky-400">WASH UP</span>
+                    <span class="text-[7px] text-slate-400">🚗 SUV</span>
+                  </div>
+                  <div class="bg-slate-800 border border-slate-700 rounded-lg p-1.5 flex justify-between items-center">
+                    <span class="text-[7px] font-bold">Standard Wash</span>
+                    <span class="text-[7px] font-black text-sky-300">250 EGP</span>
+                  </div>
+                  <div class="bg-sky-500/20 border border-sky-400 rounded-lg p-1.5 flex justify-between items-center">
+                    <span class="text-[7px] font-extrabold text-white">VIP Steam ★</span>
+                    <span class="text-[7px] font-black text-amber-300">450 EGP</span>
+                  </div>
+                  <div class="mt-auto bg-sky-500 text-slate-950 rounded-md py-1 text-center text-[7px] font-black">
+                    Book Slot • 4:00 PM
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900">WASH UP — Car Wash App</h3>
+              <p class="text-xs font-bold text-slate-600 mt-0.5 mb-3" data-i18n="p6_sub">تطبيق حجز غسيل سيارات متنقل</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p6_desc">
+                تجربة مستخدم متكاملة لتطبيق غسيل سيارات عند باب البيت: شاشات ترحيب، تحقق OTP، باقات متدرجة حسب نوع السيارة، وجدولة المواعيد.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-800 px-2.5 py-1 rounded-lg">Figma</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">User Flows</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Dev Handoff</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://www.figma.com/design/xBotNge8ij9lDUx1Im5bzi/WASH-UP?node-id=196-1439&t=Ml3NQDyFIxcF2ZGx-1" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-brands fa-figma"></i>
+                <span data-i18n="btn_figma_full">معاينة التصميم على Figma</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7: Zad Al-Muslim (Serene Emerald & Gold Phone Mockup) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="uiux">
+          <div class="h-56 bg-gradient-to-br from-emerald-950 via-green-800 to-amber-600 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full" data-i18n="p7_badge">Mobile UI/UX (17+ شاشة)</span>
+              <span class="bg-amber-200 text-emerald-950 text-[10px] font-black px-2 py-0.5 rounded-full">17+ SCREENS</span>
+            </div>
+
+            <!-- Zad Al-Muslim Phone Mockup -->
+            <div class="mockup-stage mx-auto -mb-3" dir="rtl">
+              <div class="phone-frame">
+                <div class="phone-screen bg-[#F5F9F6] p-2 flex flex-col gap-1.5">
+                  <div class="bg-gradient-to-r from-emerald-900 to-emerald-700 text-white rounded-lg p-1.5">
+                    <div class="text-[6.5px] text-amber-200">🕌 زاد المسلم</div>
+                    <div class="text-[8.5px] font-black">العصر — 03:18 م</div>
+                  </div>
+                  <div class="bg-white border border-emerald-100 rounded-lg p-1.5">
+                    <div class="flex justify-between text-[6.5px] font-bold text-emerald-900 mb-1">
+                      <span>ورد الختمة</span><span>68%</span>
+                    </div>
+                    <div class="w-full bg-emerald-100 h-1.5 rounded-full overflow-hidden">
+                      <div class="bg-amber-500 h-full w-2/3"></div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1 mt-auto">
+                    <div class="bg-white border border-emerald-100 rounded-md py-1 text-center text-[6.5px] font-bold text-emerald-900">📖 المصحف</div>
+                    <div class="bg-white border border-emerald-100 rounded-md py-1 text-center text-[6.5px] font-bold text-emerald-900">🤲 الأذكار</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900" data-i18n="p7_title">زاد المسلم (Zad Al-Muslim)</h3>
+              <p class="text-xs font-bold text-emerald-700 mt-0.5 mb-3" data-i18n="p7_sub">تطبيق قرآن كريم، تفسير، ومتابعة عبادات</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p7_desc">
+                تصميم هادئ ومتكامل لأكثر من 17 شاشة عربية تشمل المصحف، خطط الحفظ والختمة، التفسير، مواقيت الصلاة، والأذكار اليومية.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Arabic UI/UX</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Figma</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Mobile App</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://www.figma.com/design/VywAZEr9GfmYwpa7eRoUoo/Zad-Al-Muslim-App---UI-UX-Design-v1.0.?node-id=0-1&t=bZrlBiul3x77s23P-1" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-brands fa-figma"></i>
+                <span data-i18n="btn_figma_full">معاينة التصميم على Figma</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8: SANAD (Women Safe Rides Map Phone Mockup) -->
+        <article class="project-card bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="uiux">
+          <div class="h-56 bg-gradient-to-br from-fuchsia-950 via-purple-700 to-pink-500 p-4 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Mobile UI/UX Design</span>
+              <span class="bg-pink-200 text-fuchsia-950 text-[10px] font-black px-2 py-0.5 rounded-full">RTL UX</span>
+            </div>
+
+            <!-- SANAD Live Map Phone Mockup -->
+            <div class="mockup-stage mx-auto -mb-3" dir="rtl">
+              <div class="phone-frame">
+                <div class="phone-screen bg-fuchsia-50 p-2 flex flex-col justify-between">
+                  <div class="bg-white/95 rounded-lg p-1.5 border border-pink-100 relative h-16 overflow-hidden">
+                    <svg viewBox="0 0 120 55" class="w-full h-full">
+                      <path d="M12,42 Q45,10 68,28 T108,14" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-dasharray="4 3"/>
+                      <circle cx="12" cy="42" r="4.5" fill="#ec4899"/>
+                      <circle cx="108" cy="14" r="4.5" fill="#7e22ce"/>
+                    </svg>
+                    <span class="absolute top-1 left-1 bg-rose-500 text-white text-[6px] font-black px-1.5 py-0.5 rounded-full">🛡️ SOS</span>
+                  </div>
+                  <div class="bg-white rounded-lg p-1.5 border border-purple-100">
+                    <div class="flex items-center justify-between text-[7px] font-extrabold text-purple-900">
+                      <span>👩 كابتن سارة</span>
+                      <span class="text-emerald-600">✓ موثّقة</span>
+                    </div>
+                    <div class="mt-1 bg-purple-700 text-white text-[6.5px] font-bold rounded py-0.5 text-center">تتبع الرحلة مباشر</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-slate-900" data-i18n="p8_title">سند (SANAD — أمان لكل ست)</h3>
+              <p class="text-xs font-bold text-purple-700 mt-0.5 mb-3" data-i18n="p8_sub">تطبيق توصيل آمن ومخصص للسيدات</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p8_desc">
+                تصميم واجهات تطبيق توصيل مخصص للسيدات والأطفال مع شاشات تعريفية، تسجيل برمز التحقق، وخرائط تتبع الرحلات لحظياً.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-bold bg-pink-100 text-pink-800 px-2.5 py-1 rounded-lg">Figma Prototype</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Mobile UX</span>
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">RTL Arabic</span>
+              </div>
+            </div>
+            <div class="flex gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://www.figma.com/design/BSeVkFKTYxKZf7vQGZhT40/%D8%B3%D9%86%D8%AF?node-id=0-1&t=rogapOe81bZ12sn4-1" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-brands fa-figma"></i>
+                <span data-i18n="btn_figma_full">معاينة التصميم على Figma</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work (3 Clear Steps) -->
+  <section id="process" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-emerald-600 font-extrabold text-sm" data-i18n="proc_kicker">خطوات واضحة وسريعة بدون تعقيد</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2" data-i18n="proc_heading">إزاي بنشتغل سوا؟</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+        <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center mb-4 shadow-md shadow-emerald-600/20">1</div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="proc_1_title">فهم الفكرة وتصميم الواجهة</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="proc_1_desc">
+          بنسمع هدف مشروعك وعملاءك، ونرسملك تصور واضح لتجربة المستخدم (UI/UX) يناسب الموبايل قبل ما نبدأ كتابة سطر كود واحد.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+        <div class="w-11 h-11 rounded-xl bg-teal-600 text-white font-black text-lg flex items-center justify-center mb-4 shadow-md shadow-teal-600/20">2</div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="proc_2_title">التطوير والربط السحابي</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="proc_2_desc">
+          بنبني الموقع أو تطبيق الـ PWA بكود سريع ونضيف، ونربطه بقواعد بيانات Firebase ولوحة التحكم وتنبيهات تليجرام والواتساب.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+        <div class="w-11 h-11 rounded-xl bg-slate-900 text-white font-black text-lg flex items-center justify-center mb-4 shadow-md">3</div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="proc_3_title">التسليم والتشغيل والدعم</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="proc_3_desc">
+          بنرفع مشروعك أونلاين جاهز للاستخدام الفوري، ونشرحلك استخدام لوحة التحكم خطوة بخطوة مع دعم فني بعد التسليم.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Commercial Ads Section (Vertical Phone-Frame Reels) -->
+  <section id="ai-ads" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 bg-rose-50 text-rose-700 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span data-i18n="ads_badge">خدمة إضافية لأصحاب المشاريع</span>
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3" data-i18n="ads_heading">إعلانات تجارية بالذكاء الاصطناعي</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="ads_desc">
+          بنقدملك خدمة إنتاج فيديوهات إعلانية احترافية بالذكاء الاصطناعي (أنيميشن 3D أو مشاهد واقعية) تخطف انتباه عملائك وتزوّد مبيعات موقعك أو متجرك.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-10">
+        <!-- Ad 1: Basant -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col items-center text-center">
+          <div class="reel-frame w-full max-w-[250px] mb-4">
+            <div class="aspect-[9/16] rounded-[18px] overflow-hidden bg-slate-950">
+              <iframe class="w-full h-full" loading="lazy" src="https://www.youtube.com/embed/ovl4K97Qd3Q" title="إعلان متجر لقمة وبسبوسة" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm mb-1" data-i18n="ad1_title">إعلان متجر لقمة وبسبوسة</h3>
+          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="ad1_desc">إعلان تجاري لمنتجات العيد لدعم مبيعات المتجر الإلكتروني.</p>
+        </div>
+
+        <!-- Ad 2: Azwetna Craftsman -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col items-center text-center">
+          <div class="reel-frame w-full max-w-[250px] mb-4">
+            <div class="aspect-[9/16] rounded-[18px] overflow-hidden bg-slate-950">
+              <iframe class="w-full h-full" loading="lazy" src="https://www.youtube.com/embed/O0WUPrO9XFY" title="إعلان عزوتنا للحرفيين" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm mb-1" data-i18n="ad2_title">إعلان منصة عزوتنا — للحرفيين</h3>
+          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="ad2_desc">إعلان موجه للصنايعية للتسجيل المباشر بدون عمولة أو وسيط.</p>
+        </div>
+
+        <!-- Ad 3: Azwetna Residents -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col items-center text-center">
+          <div class="reel-frame w-full max-w-[250px] mb-4">
+            <div class="aspect-[9/16] rounded-[18px] overflow-hidden bg-slate-950">
+              <iframe class="w-full h-full" loading="lazy" src="https://www.youtube.com/embed/yMx1hWsj-yE" title="إعلان عزوتنا للأهالي" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm mb-1" data-i18n="ad3_title">إعلان منصة عزوتنا — للأهالي</h3>
+          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="ad3_desc">إعلان يوضح سرعة الوصول لأقرب سباك وكهربائي في القاهرة الجديدة.</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A."
+           data-i18n-href="wa_ad_link"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-6 py-3 rounded-xl transition">
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+          <span data-i18n="ads_cta">اطلب إعلاناً لمشروعك</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates & Qualifications Section -->
+  <section id="certificates" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-emerald-600 font-extrabold text-sm" data-i18n="cert_kicker">التأهيل الأكاديمي والمهني</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2" data-i18n="cert_heading">الشهادات والاعتمادات</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <!-- Column 1: UI/UX -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-palette"></i></div>
+            <h3 class="font-extrabold text-slate-900" data-i18n="cert_col1_title">تصميم UI/UX والمنتجات</h3>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-certificate text-emerald-600 mt-1"></i><span data-i18n-html="cert_1_1"><strong>UX Design Fundamentals</strong> — ITI Mahara-Tech</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-certificate text-emerald-600 mt-1"></i><span data-i18n-html="cert_1_2"><strong>User Interface Design Principles</strong> — منصة إدراك</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-certificate text-emerald-600 mt-1"></i><span data-i18n-html="cert_1_3"><strong>Introduction to Figma</strong> — Simplilearn SkillUp</span></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: AI & Dev -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-microchip"></i></div>
+            <h3 class="font-extrabold text-slate-900" data-i18n="cert_col2_title">الذكاء الاصطناعي والبرمجة والأتمتة</h3>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-certificate text-emerald-600 mt-1"></i><span data-i18n-html="cert_2_1"><strong>مليون خبير لأوامر AI</strong> — مؤسسة دبي للمستقبل</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-certificate text-emerald-600 mt-1"></i><span data-i18n-html="cert_2_2"><strong>Large Language Models (LLMs)</strong> — Google Cloud</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-certificate text-emerald-600 mt-1"></i><span data-i18n-html="cert_2_3"><strong>Python Programming Basics</strong> — ITI Mahara-Tech</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-certificate text-emerald-600 mt-1"></i><span data-i18n-html="cert_2_4"><strong>دبلومة الأتمتة RPA Studio</strong> — UiPath</span></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Academic & English -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3 class="font-extrabold text-slate-900" data-i18n="cert_col3_title">التعليم والمنح واللغات</h3>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-award text-emerald-600 mt-1"></i><span data-i18n-html="cert_3_1"><strong>زمالة مبادرة رواد مصر الرقمية (DEPI)</strong> — تطوير تطبيقات الموبايل (تمت مناقشة مشروع التخرج)</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-award text-emerald-600 mt-1"></i><span data-i18n-html="cert_3_2"><strong>بكالوريوس إدارة الأعمال (BBA)</strong> — جامعة عين شمس</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-award text-emerald-600 mt-1"></i><span data-i18n-html="cert_3_3"><strong>المحادثة الإنجليزية (المستويات 1، 2، 3)</strong> — إدراك &amp; British Council</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-award text-emerald-600 mt-1"></i><span data-i18n-html="cert_3_4"><strong>مهارات الكتابة الإنجليزية</strong> — منصة إدراك</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tech Stack Strip -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+        <h3 class="font-extrabold text-sm text-slate-500 mb-4" data-i18n="tech_heading">التقنيات والأدوات التي نعمل بها</h3>
+        <div class="flex flex-wrap justify-center gap-2">
+          <span class="px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold">HTML5 &amp; CSS3</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold">Tailwind CSS</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold">JavaScript (ES6+)</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">PWA</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">Firebase (Auth &amp; Firestore)</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-800 text-xs font-bold">Figma UI/UX</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold">Flutter &amp; BLoC</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold">Git &amp; GitHub</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold">UiPath RPA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="py-16 px-4 sm:px-6 bg-white">
+    <div class="max-w-5xl mx-auto hero-bg rounded-3xl p-8 sm:p-14 text-center text-white shadow-xl">
+      <h2 class="text-2xl sm:text-4xl font-black mb-4" data-i18n="contact_heading">جاهز تبدأ مشروعك الرقمي؟</h2>
+      <p class="text-slate-300 max-w-xl mx-auto mb-8 text-sm sm:text-base" data-i18n="contact_desc">
+        سواء كنت محتاج موقع تعريفي، متجر ومنيو إلكتروني، نظام إدارة، تصميم تطبيق على Figma، أو بروفايل شركة — ابعتلنا فكرتك دلوقتي وهنرد عليك بكل التفاصيل.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5">
+        <a href="https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%20%D9%85%D8%B9%D8%A7%D9%83%D9%85."
+           data-i18n-href="wa_contact_link"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span data-i18n="contact_wa">تواصل عبر واتساب (01080982618)</span>
+        </a>
+        <a href="mailto:ghamdy82@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Webify%20Solutions" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl transition">
+          <i class="fa-solid fa-envelope"></i>
+          ghamdy82@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div data-i18n-html="footer_copy">
+        © 2026 <strong class="text-white">Webify Solutions</strong> — تغريد حمدي. جميع الحقوق محفوظة.
+      </div>
+      <div class="flex items-center gap-5 text-lg">
+        <a href="https://wa.me/201080982618" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61596198263613" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.linkedin.com/in/taghreed-hamdy-2a02013b9" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/ghamdy82-lab" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:ghamdy82@gmail.com" class="hover:text-rose-400 transition" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMobileMenu() { mobileMenu.classList.toggle('hidden'); }
+    menuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Multi-Category Project Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const cats = (card.dataset.category || '').split(/\s+/);
+          if (filter === 'all' || cats.includes(filter)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Bilingual Translations (AR / EN)
+    const translations = {
+      ar: {
+        page_title: "Webify Solutions | تغريد حمدي — تطوير مواقع وتطبيقات ويب و UI/UX",
+        page_desc: "Webify Solutions بقيادة تغريد حمدي — تصميم وتطوير مواقع الويب، تطبيقات PWA، لوحات التحكم السحابية، تصميم UI/UX على Figma، وإعلانات تجارية بالذكاء الاصطناعي.",
+        brand_owner: "تغريد حمدي — Web & UI/UX",
+        nav_services: "خدماتنا",
+        nav_projects: "أعمالنا",
+        nav_process: "طريقة العمل",
+        nav_ads: "إعلانات AI",
+        nav_certs: "الشهادات",
+        nav_contact: "تواصل معنا",
+        nav_cta: "اطلب مشروعك",
+        wa_order_link: "https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF.",
+        wa_hero_link: "https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9.",
+        wa_contact_link: "https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%20%D9%85%D8%B9%D8%A7%D9%83%D9%85.",
+        wa_ad_link: "https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A.",
+        hero_badge: "متاحة الآن لاستقبال المشاريع الجديدة — Webify Solutions",
+        hero_title: 'نحوّل فكرتك إلى <span class="text-emerald-400">موقع أو تطبيق ويب</span> سريع، احترافي، ويبيع لشغلك.',
+        hero_desc: 'أهلاً بك! أنا <strong class="text-white">تغريد حمدي</strong>، مطوّرة تطبيقات ويب ومصممة UI/UX ومؤسسة <strong class="text-emerald-300">Webify Solutions</strong>. أجمع بين خلفية إدارة الأعمال والخبرة التقنية لبناء مواقع تعريفية، تطبيقات PWA، أنظمة إدارة سحابية، وتصميمات موبايل جاهزة للبرمجة.',
+        hero_btn_portfolio: "تصفح سابقة الأعمال",
+        hero_btn_chat: "تحدث معنا مباشرة",
+        stat_1: "مشاريع ويب وتصميم UI/UX",
+        stat_2: "شهادات معتمدة ودبلومات",
+        stat_3: "مبادرة رواد مصر الرقمية",
+        stat_4: "تصميم متجاوب (Mobile-First)",
+        srv_kicker: "ماذا نقدم في Webify Solutions؟",
+        srv_heading: "حلول رقمية متكاملة لنجاح مشروعك",
+        srv_1_title: "مواقع وتطبيقات ويب (PWA)",
+        srv_1_desc: "مواقع تعريفية للشركات، متاجر ومنيوهات طلبات إلكترونية، وتطبيقات ويب تُثبّت على الموبايل وتعمل بسرعة فائقة.",
+        srv_2_title: "أنظمة إدارة ولوحات تحكم",
+        srv_2_desc: "لوحات تحكم محاسبية وإدارية مربوطة بقواعد بيانات سحابية (Firebase) مع صلاحيات، تقارير، وتصدير إكسيل.",
+        srv_3_title: "تصميم واجهات UI/UX",
+        srv_3_desc: "تصميم شاشات وتجربة مستخدم كاملة على Figma لتطبيقات الموبايل والمواقع بنظام تصميم واضح جاهز للمبرمجين.",
+        srv_4_title: "بروفايل شركات (Company Profile)",
+        srv_4_desc: "إعداد وتصميم ملفات تعريفية احترافية (PDF ومواقع تعريفية) لشركات المقاولات والخدمات لعرضها على العملاء.",
+        srv_5_title: "إعلانات تجارية بالذكاء الاصطناعي",
+        srv_5_desc: "إنتاج فيديوهات إعلانية جذابة (3D أو واقعية) لعرض منتجاتك وخدماتك على السوشيال ميديا بأسلوب مبتكر.",
+        srv_6_title: "أتمتة العمليات وتكامل البوتات",
+        srv_6_desc: "ربط مواقعك بتنبيهات تليجرام فورية للطلبات، وأتمتة المهام الروتينية لتوفير الوقت ورفع كفاءة الشغل.",
+        proj_kicker: "مشاريع حقيقية تعمل أونلاين وتصميمات Figma كاملة",
+        proj_heading: "سابقة الأعمال (Portfolio)",
+        filter_all: "الكل (8)",
+        filter_pwa: "مواقع وتطبيقات PWA (3)",
+        filter_system: "أنظمة إدارة (3)",
+        filter_uiux: "تصميم UI/UX (4)",
+        p1_badge: "نظام إدارة ERP",
+        p1_sub: "إدارة حسابات وعمولات شركة سياحة",
+        p1_desc: 'نظام متكامل لإدارة ملفات العملاء، تحصيل الدفعات، حساب عمولات السيلز، رسوم بيانية، تصدير Excel، وصلاحيات أدمن مع زر <strong>دخول سريع (Demo)</strong>.',
+        p1_btn: "تجربة النظام لايف",
+        p2_badge: "تطبيق مجتمعي PWA",
+        p2_title: "عَزْوَتْنَا (Azwetna)",
+        p2_sub: "دليل خدمات القاهرة الجديدة والقطامية",
+        p2_desc: "منصة مجتمعية ثنائية اللغة (عربي/إنجليزي) بفرز جغرافي ذكي للأقرب لبيتك، دعم المحفظة وإنستاباي، طوارئ 24 ساعة، تقييمات موثّقة، ولوحة إدارة وإحصائيات سحابية.",
+        p3_badge: "متجر ومنيو طلبات PWA",
+        p3_title: "لقمة وبسبوسة (Lokma & Basbousa)",
+        p3_sub: "متجر إلكتروني + لوحة تحكم ونقاط ولاء",
+        p3_desc: "منيو تفاعلي وسلة مشتريات متكاملة مع نظام نقاط ولاء، إرسال الطلبات منسّقة للواتساب، ولوحة تحكم سحابية لإدارة المنتجات والعروض لحظياً.",
+        p3_btn: "معاينة المتجر لايف",
+        p4_badge: "دليل تفاعلي & مساعد ذكي",
+        p4_title: "دليل نظام الطيبات و«طيّب»",
+        p4_sub: "دليل أطعمة تفاعلي + مساعد مصري ذكي",
+        p4_desc: "دليل ويب تفاعلي سريع لتصنيف الأطعمة (مسموح / بشروط / مرفوض) مع بحث فوري، مساعد محادثة ذكي («طيّب») بالعامية المصرية، وميزة مشاركة فورية.",
+        p5_badge: "مشروع تخرج DEPI",
+        p5_sub: "تطبيق تعلم الإنجليزية بالذكاء الاصطناعي",
+        p5_desc: "تصميم كامل لواجهات وتجربة مستخدم تطبيق محادثات تفاعلية بالذكاء الاصطناعي (Light & Dark Mode) ضمن مشروع التخرج بمبادرة DEPI.",
+        p6_sub: "تطبيق حجز غسيل سيارات متنقل",
+        p6_desc: "تجربة مستخدم متكاملة لتطبيق غسيل سيارات عند باب البيت: شاشات ترحيب، تحقق OTP، باقات متدرجة حسب نوع السيارة، وجدولة المواعيد.",
+        p7_badge: "Mobile UI/UX (17+ شاشة)",
+        p7_title: "زاد المسلم (Zad Al-Muslim)",
+        p7_sub: "تطبيق قرآن كريم، تفسير، ومتابعة عبادات",
+        p7_desc: "تصميم هادئ ومتكامل لأكثر من 17 شاشة عربية تشمل المصحف، خطط الحفظ والختمة، التفسير، مواقيت الصلاة، والأذكار اليومية.",
+        p8_title: "سند (SANAD — أمان لكل ست)",
+        p8_sub: "تطبيق توصيل آمن ومخصص للسيدات",
+        p8_desc: "تصميم واجهات تطبيق توصيل مخصص للسيدات والأطفال مع شاشات تعريفية، تسجيل برمز التحقق، وخرائط تتبع الرحلات لحظياً.",
+        btn_preview_app: "معاينة التطبيق",
+        btn_figma_short: "معاينة Figma",
+        btn_figma_full: "معاينة التصميم على Figma",
+        proc_kicker: "خطوات واضحة وسريعة بدون تعقيد",
+        proc_heading: "إزاي بنشتغل سوا؟",
+        proc_1_title: "فهم الفكرة وتصميم الواجهة",
+        proc_1_desc: "بنسمع هدف مشروعك وعملاءك، ونرسملك تصور واضح لتجربة المستخدم (UI/UX) يناسب الموبايل قبل ما نبدأ كتابة سطر كود واحد.",
+        proc_2_title: "التطوير والربط السحابي",
+        proc_2_desc: "بنبني الموقع أو تطبيق الـ PWA بكود سريع ونضيف، ونربطه بقواعد بيانات Firebase ولوحة التحكم وتنبيهات تليجرام والواتساب.",
+        proc_3_title: "التسليم والتشغيل والدعم",
+        proc_3_desc: "بنرفع مشروعك أونلاين جاهز للاستخدام الفوري، ونشرحلك استخدام لوحة التحكم خطوة بخطوة مع دعم فني بعد التسليم.",
+        ads_badge: "خدمة إضافية لأصحاب المشاريع",
+        ads_heading: "إعلانات تجارية بالذكاء الاصطناعي",
+        ads_desc: "بنقدملك خدمة إنتاج فيديوهات إعلانية احترافية بالذكاء الاصطناعي (أنيميشن 3D أو مشاهد واقعية) تخطف انتباه عملائك وتزوّد مبيعات موقعك أو متجرك.",
+        ad1_title: "إعلان متجر لقمة وبسبوسة",
+        ad1_desc: "إعلان تجاري لمنتجات العيد لدعم مبيعات المتجر الإلكتروني.",
+        ad2_title: "إعلان منصة عزوتنا — للحرفيين",
+        ad2_desc: "إعلان موجه للصنايعية للتسجيل المباشر بدون عمولة أو وسيط.",
+        ad3_title: "إعلان منصة عزوتنا — للأهالي",
+        ad3_desc: "إعلان يوضح سرعة الوصول لأقرب سباك وكهربائي في القاهرة الجديدة.",
+        ads_cta: "اطلب إعلاناً لمشروعك",
+        cert_kicker: "التأهيل الأكاديمي والمهني",
+        cert_heading: "الشهادات والاعتمادات",
+        cert_col1_title: "تصميم UI/UX والمنتجات",
+        cert_1_1: "<strong>UX Design Fundamentals</strong> — ITI Mahara-Tech",
+        cert_1_2: "<strong>User Interface Design Principles</strong> — منصة إدراك",
+        cert_1_3: "<strong>Introduction to Figma</strong> — Simplilearn SkillUp",
+        cert_col2_title: "الذكاء الاصطناعي والبرمجة والأتمتة",
+        cert_2_1: "<strong>مليون خبير لأوامر AI</strong> — مؤسسة دبي للمستقبل",
+        cert_2_2: "<strong>Large Language Models (LLMs)</strong> — Google Cloud",
+        cert_2_3: "<strong>Python Programming Basics</strong> — ITI Mahara-Tech",
+        cert_2_4: "<strong>دبلومة الأتمتة RPA Studio</strong> — UiPath",
+        cert_col3_title: "التعليم والمنح واللغات",
+        cert_3_1: "<strong>زمالة مبادرة رواد مصر الرقمية (DEPI)</strong> — تطوير تطبيقات الموبايل (تمت مناقشة مشروع التخرج)",
+        cert_3_2: "<strong>بكالوريوس إدارة الأعمال (BBA)</strong> — جامعة عين شمس",
+        cert_3_3: "<strong>المحادثة الإنجليزية (المستويات 1، 2، 3)</strong> — إدراك &amp; British Council",
+        cert_3_4: "<strong>مهارات الكتابة الإنجليزية</strong> — منصة إدراك",
+        tech_heading: "التقنيات والأدوات التي نعمل بها",
+        contact_heading: "جاهز تبدأ مشروعك الرقمي؟",
+        contact_desc: "سواء كنت محتاج موقع تعريفي، متجر ومنيو إلكتروني، نظام إدارة، تصميم تطبيق على Figma، أو بروفايل شركة — ابعتلنا فكرتك دلوقتي وهنرد عليك بكل التفاصيل.",
+        contact_wa: "تواصل عبر واتساب (01080982618)",
+        footer_copy: '© 2026 <strong class="text-white">Webify Solutions</strong> — تغريد حمدي. جميع الحقوق محفوظة.'
+      },
+      en: {
+        page_title: "Webify Solutions | Taghreed Hamdy — Web, PWA & UI/UX Studio",
+        page_desc: "Webify Solutions by Taghreed Hamdy — Websites, Progressive Web Apps (PWA), Cloud Admin Dashboards, Figma UI/UX Design, and AI Commercial Video Ads.",
+        brand_owner: "Taghreed Hamdy — Web & UI/UX",
+        nav_services: "Services",
+        nav_projects: "Portfolio",
+        nav_process: "How We Work",
+        nav_ads: "AI Ads",
+        nav_certs: "Certificates",
+        nav_contact: "Contact",
+        nav_cta: "Start a Project",
+        wa_order_link: "https://wa.me/201080982618?text=Hello%20Webify%20Solutions%2C%20I%20would%20like%20to%20inquire%20about%20building%20a%20new%20project.",
+        wa_hero_link: "https://wa.me/201080982618?text=Hello%20Webify%20Solutions%2C%20I%20just%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
+        wa_contact_link: "https://wa.me/201080982618?text=Hello%20Webify%20Solutions%2C%20I%20am%20ready%20to%20start%20my%20digital%20project%20with%20you.",
+        wa_ad_link: "https://wa.me/201080982618?text=Hello%20Webify%20Solutions%2C%20I%20would%20like%20to%20order%20an%20AI%20commercial%20video%20for%20my%20business.",
+        hero_badge: "Available Now for New Projects — Webify Solutions",
+        hero_title: 'Turning your idea into a fast, professional <span class="text-emerald-400">Website or Web App</span> that grows your business.',
+        hero_desc: 'Welcome! I\'m <strong class="text-white">Taghreed Hamdy</strong>, Web Developer, UI/UX Designer, and founder of <strong class="text-emerald-300">Webify Solutions</strong>. I combine a Business Administration background with technical expertise to build business websites, PWAs, cloud management systems, and developer-ready mobile UI/UX designs.',
+        hero_btn_portfolio: "Explore Portfolio",
+        hero_btn_chat: "Chat Directly",
+        stat_1: "Web & UI/UX Projects",
+        stat_2: "Certifications & Diplomas",
+        stat_3: "Digital Egypt Pioneers (DEPI)",
+        stat_4: "Responsive (Mobile-First)",
+        srv_kicker: "What We Offer at Webify Solutions",
+        srv_heading: "End-to-End Digital Solutions for Your Business",
+        srv_1_title: "Websites & Web Apps (PWA)",
+        srv_1_desc: "Company landing pages, online ordering stores & digital menus, and installable Progressive Web Apps built for speed.",
+        srv_2_title: "Management Systems & Dashboards",
+        srv_2_desc: "Cloud-connected accounting and operations dashboards (Firebase) with role permissions, analytics, and Excel exports.",
+        srv_3_title: "UI/UX Interface Design",
+        srv_3_desc: "Complete mobile app and web user experiences crafted in Figma with structured design systems ready for development.",
+        srv_4_title: "Company Profiles",
+        srv_4_desc: "Professional PDF and web company profiles tailored for contracting, service providers, and corporate client pitches.",
+        srv_5_title: "AI Commercial Video Ads",
+        srv_5_desc: "Eye-catching 3D animated and realistic AI commercial videos designed to showcase your products and boost social media sales.",
+        srv_6_title: "Process Automation & Bot Integrations",
+        srv_6_desc: "Instant Telegram order notifications for your websites and workflow automation to save time and increase efficiency.",
+        proj_kicker: "Live Deployed Web Apps & Complete Figma Case Studies",
+        proj_heading: "Selected Work (Portfolio)",
+        filter_all: "All (8)",
+        filter_pwa: "Websites & PWAs (3)",
+        filter_system: "Management Systems (3)",
+        filter_uiux: "UI/UX Design (4)",
+        p1_badge: "ERP Management System",
+        p1_sub: "Travel Agency Accounting & Sales Commissions",
+        p1_desc: 'Complete ERP system for managing client files, payment tracking, sales rep commissions, interactive charts, Excel exports, and admin roles with a <strong>Quick Demo Login</strong>.',
+        p1_btn: "Try Live Demo",
+        p2_badge: "Community PWA",
+        p2_title: "Azwetna (عَزْوَتْنَا)",
+        p2_sub: "Local Services Directory — New Cairo & Katameya",
+        p2_desc: "Bilingual (AR/EN) community directory with smart proximity sorting, E-Wallet/InstaPay support, 24/7 emergency mode, verified reviews, and a cloud analytics admin dashboard.",
+        p3_badge: "E-Commerce & Menu PWA",
+        p3_title: "Lokma & Basbousa",
+        p3_sub: "Online Store + Cloud Admin Panel & Loyalty Points",
+        p3_desc: "Interactive digital menu and shopping cart with a loyalty points system, formatted WhatsApp checkout, and a live cloud dashboard to manage products and offers.",
+        p3_btn: "View Live Store",
+        p4_badge: "Interactive Guide & AI Assistant",
+        p4_title: "El-Taybat Guide & 'Tayyib'",
+        p4_sub: "Interactive Food Directory + Smart Egyptian Assistant",
+        p4_desc: "Fast interactive food classification guide (Allowed / Conditional / Restricted) with instant search, a smart conversational assistant ('Tayyib'), and one-tap sharing.",
+        p5_badge: "DEPI Graduation Project",
+        p5_sub: "AI-Powered English Learning Mobile App",
+        p5_desc: "Full UI/UX design for an interactive AI English conversation app (Light & Dark Mode) created as the DEPI graduation project.",
+        p6_sub: "On-Demand Mobile Car Wash Booking App",
+        p6_desc: "Complete user experience for a doorstep car wash app: onboarding screens, OTP verification, tiered car-type packages, and appointment scheduling.",
+        p7_badge: "Mobile UI/UX (17+ Screens)",
+        p7_title: "Zad Al-Muslim",
+        p7_sub: "Quran, Tafsir & Daily Worship Tracker App",
+        p7_desc: "Calm, cohesive Arabic mobile UI across 17+ screens including the Quran reader, memorization & Khatma plans, Tafsir, prayer times, and daily Azkar.",
+        p8_title: "SANAD — Safe Rides for Women",
+        p8_sub: "Dedicated Safe Ride-Hailing App for Women",
+        p8_desc: "UI/UX design for a women-and-children ride-hailing app featuring onboarding flows, OTP verification, and real-time trip tracking maps.",
+        btn_preview_app: "Live Preview",
+        btn_figma_short: "View Figma",
+        btn_figma_full: "View Design on Figma",
+        proc_kicker: "Clear, Fast & Hassle-Free Workflow",
+        proc_heading: "How We Work Together",
+        proc_1_title: "Discovery & UI/UX Design",
+        proc_1_desc: "We understand your business goals and users, crafting a clean, mobile-first interface mockup before writing a single line of code.",
+        proc_2_title: "Development & Cloud Integration",
+        proc_2_desc: "We build your website or PWA with fast, clean code, connecting Firebase databases, admin panels, and WhatsApp/Telegram alerts.",
+        proc_3_title: "Launch, Training & Support",
+        proc_3_desc: "We deploy your project live, walk you through managing your admin dashboard step-by-step, and provide post-launch support.",
+        ads_badge: "Add-On Service for Business Owners",
+        ads_heading: "AI Commercial Video Ads",
+        ads_desc: "We produce engaging AI commercial videos (3D animation or realistic scenes) that capture your audience's attention and drive more sales to your website or store.",
+        ad1_title: "Lokma & Basbousa Store Ad",
+        ad1_desc: "Festive commercial ad showcasing seasonal products to boost online store orders.",
+        ad2_title: "Azwetna Platform Ad — For Craftsmen",
+        ad2_desc: "Targeted commercial inviting local technicians to register directly with zero commissions.",
+        ad3_title: "Azwetna Platform Ad — For Residents",
+        ad3_desc: "Commercial highlighting fast access to trusted plumbers and electricians in New Cairo.",
+        ads_cta: "Order an Ad for Your Project",
+        cert_kicker: "Academic & Professional Credentials",
+        cert_heading: "Certificates & Qualifications",
+        cert_col1_title: "UI/UX & Product Design",
+        cert_1_1: "<strong>UX Design Fundamentals</strong> — ITI Mahara-Tech",
+        cert_1_2: "<strong>User Interface Design Principles</strong> — Edraak",
+        cert_1_3: "<strong>Introduction to Figma</strong> — Simplilearn SkillUp",
+        cert_col2_title: "AI, Development & Automation",
+        cert_2_1: "<strong>One Million Prompters (AI)</strong> — Dubai Future Foundation",
+        cert_2_2: "<strong>Large Language Models (LLMs)</strong> — Google Cloud",
+        cert_2_3: "<strong>Python Programming Basics</strong> — ITI Mahara-Tech",
+        cert_2_4: "<strong>RPA Studio Automation Diploma</strong> — UiPath",
+        cert_col3_title: "Education, Grants & Languages",
+        cert_3_1: "<strong>Digital Egypt Pioneers Initiative (DEPI)</strong> — Mobile App Development (Graduation Project Defended)",
+        cert_3_2: "<strong>Bachelor of Business Administration (BBA)</strong> — Ain Shams University",
+        cert_3_3: "<strong>Conversational English (Levels 1, 2, 3)</strong> — Edraak &amp; British Council",
+        cert_3_4: "<strong>English Writing Skills</strong> — Edraak",
+        tech_heading: "Technologies & Tools We Work With",
+        contact_heading: "Ready to Launch Your Digital Project?",
+        contact_desc: "Whether you need a business website, online menu store, management system, Figma app design, or company profile — send us your idea today and we'll get back with all the details.",
+        contact_wa: "Chat on WhatsApp (01080982618)",
+        footer_copy: '© 2026 <strong class="text-white">Webify Solutions</strong> — Taghreed Hamdy. All rights reserved.'
+      }
+    };
+
+    let currentLang = localStorage.getItem('webify_lang') || 'ar';
+
+    function applyLanguage(lang) {
+      const t = translations[lang];
+      if (!t) return;
+
+      currentLang = lang;
+      localStorage.setItem('webify_lang', lang);
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.page_title;
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', t.page_desc);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-href]').forEach(el => {
+        const key = el.getAttribute('data-i18n-href');
+        if (t[key] !== undefined) el.setAttribute('href', t[key]);
+      });
+
+      const toggleLabel = document.getElementById('langToggleLabel');
+      if (toggleLabel) toggleLabel.textContent = lang === 'ar' ? 'EN' : 'عربي';
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
+    // Apply saved language on page load
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
